@@ -2,6 +2,12 @@ Revision history for `ansifold' command.
 
 {{$NEXT}}
 
+1.40 2026-11-29T06:24:03Z
+
+    - A line whose --autoindent match is as wide as the folding width
+      is folded without the indent, instead of stopping ansifold with
+      an error
+
 1.39 2026-11-25T11:06:36Z
 
     - ansicolrm works again: its numbers were taken for files since

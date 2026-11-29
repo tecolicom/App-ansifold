@@ -44,7 +44,7 @@ ansifold/ansicolrm/ansicut - fold/colrm/cut command handling ANSI terminal seque
 
 # VERSION
 
-Version 1.39
+Version 1.40
 
 # DESCRIPTION
 
