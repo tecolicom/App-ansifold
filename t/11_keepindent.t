@@ -120,6 +120,16 @@ test
     expect => "- item one is long enough to\n  be folded somewhere\n";
 
 ##
+## An indent as wide as the width is given up, not that of the line
+## before: the line is folded without it
+##
+
+test
+    option => "-w 30 -s --autoindent $pat",
+    stdin  => "$list\n- " . (" " x 30) . "item two\n",
+    expect => "- item one is long enough to\n  be folded somewhere\n-\nitem two\n";
+
+##
 ## No option name is given twice: Getopt::Long warns about it unless
 ## Getopt::EX hides the warning
 ##

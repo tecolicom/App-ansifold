@@ -230,6 +230,9 @@ indentation.  In this case use B<--autoindent> option like this:
       522   ??  Ss     2:50.67 /System/Library/PrivateFrameworks/Uninstall.
                                framework/Resources/uninstalld
 
+When the match is as wide as the folding width or wider, which
+leaves no room for the text, the line is folded without the indent.
+
 =head3 B<--keepindent>[=I<all>|I<group>|I<named>]
 
 If the C<--keepindent> option is specified, the string matched by

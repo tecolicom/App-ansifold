@@ -314,13 +314,14 @@ sub doit {
 	fill_cr() if $app->crmode;
 	if ($app->{indent_pat} && /^$app->{indent_pat}/p) {
 	    my $matched = ${^MATCH};
-	    my $indent = ansi_width $matched;
-	    if ($indent >= $app->min_width) {
-		die sprintf("%s\n%s\n%s\n", $_, ("^" x $indent),
-			    "ERROR: Autoindent pattern is longer than folding width.");
+	    # an indent which leaves no room for the text is given up,
+	    # and the line is folded without it
+	    if (ansi_width($matched) >= $app->min_width) {
+		$fold->configure(prefix => '');
+	    } else {
+		my @spans = map { [ $-[$_], $+[$_] ] } grep { defined $-[$_] } 1 .. $#-;
+		$fold->configure(prefix => $app->indent_prefix($matched, \@spans));
 	    }
-	    my @spans = map { [ $-[$_], $+[$_] ] } grep { defined $-[$_] } 1 .. $#-;
-	    $fold->configure(prefix => $app->indent_prefix($matched, \@spans));
 	}
 	my @chops = $fold->text($_)->chops;
 	if (ref $app->width eq 'ARRAY') {
