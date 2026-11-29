@@ -213,6 +213,9 @@ indentation.  In this case use **--autoindent** option like this:
       522   ??  Ss     2:50.67 /System/Library/PrivateFrameworks/Uninstall.
                                framework/Resources/uninstalld
 
+When the match is as wide as the folding width or wider, which
+leaves no room for the text, the line is folded without the indent.
+
 ### **--keepindent**\[=_all_|_group_|_named_\]
 
 If the `--keepindent` option is specified, the string matched by
