@@ -2,6 +2,12 @@ Revision history for `ansifold' command.
 
 {{$NEXT}}
 
+1.41 2026-12-03T08:39:47Z
+
+    - --refill and --crmode join a line which starts with CJK punctuation
+      such as 「 to the Japanese or Chinese line before it without a space.
+      The punctuation was taken for Hangul, and a space was put before it.
+
 1.40 2026-11-29T06:24:03Z
 
     - A line whose --autoindent match is as wide as the folding width
