@@ -10,7 +10,7 @@ use Encode;
 use Pod::Usage;
 use List::Util qw(min);
 use Hash::Util qw(lock_keys);
-use Text::ANSI::Fold qw(:constants);
+use Text::ANSI::Fold qw(:constants ansi_unfold);
 use Text::ANSI::Fold::Util qw(ansi_width); {
     Text::ANSI::Fold->configure(expand => 1);
 }
@@ -341,6 +341,7 @@ sub doit {
     return $app;
 }
 
+# These properties are used by App::mdee
 # utf8::Hangul is Script_Extensions, which takes CJK punctuation as well
 sub InConcatScript {
     return <<"END";
@@ -356,19 +357,13 @@ sub InFullwidthPunctuation {
 END
 }
 
-sub fill_up {
-    my $pat = shift // qr/\R/;
-    s/(?<=\p{InFullwidthPunctuation})$pat//g;
-    s/(?<=\p{InConcatScript})$pat(?=\p{InConcatScript})//g;
-    s/[ ]*$pat[ ]*/ /g;
-}
-
+# A line of white space does not divide paragraphs
 sub fill_paragraph {
-    fill_up(qr/\R/);
+    $_ = ansi_unfold($_, newline => qr{\R(?:[ \t]*\R)*});
 }
 
 sub fill_cr {
-    fill_up(qr/\r/);
+    $_ = ansi_unfold($_, newline => qr{\r+});
 }
 
 sub terminal_width {

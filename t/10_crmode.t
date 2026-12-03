@@ -119,6 +119,25 @@ test
     expect => "これは『二重』の〈括弧〉の例\n";
 
 ##
+## --refill with indent, sequences and lines of white space
+##
+
+test
+    option => "--refill -w80",
+    stdin  => "  日本語の\n  文章。\n  Perl\n",
+    expect => "  日本語の文章。Perl\n";
+
+test
+    option => "--refill -w80",
+    stdin  => "\e[1m文章。\e[m\nPerl\n",
+    expect => "\e[1m文章。\e[mPerl\n";
+
+test
+    option => "--refill -w80",
+    stdin  => "aaa\nbbb\n  \nccc\n\nddd\n",
+    expect => "aaa bbb ccc\n\nddd\n";
+
+##
 ## Fullwidth numbers and symbols should be concatenated
 ##
 
