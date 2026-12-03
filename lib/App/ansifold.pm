@@ -341,10 +341,11 @@ sub doit {
     return $app;
 }
 
+# utf8::Hangul is Script_Extensions, which takes CJK punctuation as well
 sub InConcatScript {
     return <<"END";
 +App::ansifold::InFullwidth
--utf8::Hangul
+-utf8::Script=Hangul
 END
 }
 

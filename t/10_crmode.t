@@ -100,6 +100,25 @@ test
     expect => "안녕하세요 세계\n";
 
 ##
+## CJK punctuation is \p{Hangul} by Script_Extensions, but not Hangul
+##
+
+test
+    option => "--crmode -w80",
+    stdin  => "日本語の文章で\r「引用」が行頭に来る\n",
+    expect => "日本語の文章で「引用」が行頭に来る\n";
+
+test
+    option => "--crmode -w80",
+    stdin  => "한글\r「인용」\n",
+    expect => "한글 「인용」\n";
+
+test
+    option => "--refill -w80",
+    stdin  => "これは\n『二重』の\n〈括弧〉の例\n",
+    expect => "これは『二重』の〈括弧〉の例\n";
+
+##
 ## Fullwidth numbers and symbols should be concatenated
 ##
 
