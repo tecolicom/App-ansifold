@@ -2,6 +2,27 @@ Revision history for `ansifold' command.
 
 {{$NEXT}}
 
+1.42 2026-12-04T07:26:17Z
+
+    - --refill divides paragraphs at a line of white space, and at an
+      empty line of CRLF text.  The paragraphs before and after it were
+      joined.
+
+    - --crmode leaves successive carriage returns, which are an empty line
+      given by --crmode of App::Greple::tee.  The paragraphs before and
+      after it were joined.
+
+    - --refill and --crmode join lines by ansi_unfold of Text::ANSI::Fold
+      2.43.  Differences from the previous version are:
+
+      - Indented Japanese or Chinese lines are joined without a space.
+      - ANSI sequences around a line break are passed over, and colored
+        text is joined in the same way as plain text.
+      - No space is put between Japanese or Chinese characters and a
+        symbol such as →, nor between Western text and an opening bracket
+        such as （ at the beginning of the next line.
+      - Tabs around a line break are removed as well as spaces.
+
 1.41 2026-12-03T08:39:47Z
 
     - --refill and --crmode join a line which starts with CJK punctuation

@@ -1,5 +1,5 @@
 package App::ansifold;
-our $VERSION = "1.41";
+our $VERSION = "1.42";
 
 use v5.26;
 use warnings;
