@@ -134,8 +134,18 @@ test
 
 test
     option => "--refill -w80",
-    stdin  => "aaa\nbbb\n  \nccc\n\nddd\n",
-    expect => "aaa bbb ccc\n\nddd\n";
+    stdin  => "aaa\nbbb\n  \nccc\nddd\n \t\n\neee\nfff\n",
+    expect => "aaa bbb\n  \nccc ddd\n \t\n\neee fff\n";
+
+test
+    option => "--refill -w80",
+    stdin  => "aaa\nbbb\n\n  \nccc\nddd\n",
+    expect => "aaa bbb\n\n  \nccc ddd\n";
+
+test
+    option => "--refill -w80",
+    stdin  => "aaa\r\nbbb\r\n\r\nccc\r\nddd\r\n",
+    expect => "aaa bbb\r\n\r\nccc ddd\r\n";
 
 ##
 ## Fullwidth numbers and symbols should be concatenated

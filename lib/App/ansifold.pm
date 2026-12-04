@@ -333,7 +333,9 @@ sub doit {
 	if (@index > 0) {
 	    @chops = grep { defined } @chops[@index];
 	}
-	print join $separator, @chops;
+	# the text has newlines if it has paragraphs divided by white space
+	/\R\z/ or $_ .= $separator for @chops[0 .. $#chops - 1];
+	print @chops;
 	print $chomped if $chomped;
 	print $eol x $app->paragraph if $app->paragraph > 0;
     }
@@ -357,9 +359,8 @@ sub InFullwidthPunctuation {
 END
 }
 
-# A line of white space does not divide paragraphs
 sub fill_paragraph {
-    $_ = ansi_unfold($_, newline => qr{\R(?:[ \t]*\R)*});
+    $_ = ansi_unfold($_);
 }
 
 sub fill_cr {
