@@ -42,6 +42,18 @@ test
     stdin  => "日本語\rテスト\n英語\rEnglish\n",
     expect => "日本語テスト\n英語 English\n";
 
+# an empty line is left
+
+test
+    option => "--crmode -w80",
+    stdin  => "aaa\rbbb\r\rccc\rddd\n",
+    expect => "aaa bbb\r\rccc ddd\n";
+
+test
+    option => "--crmode -sw10",
+    stdin  => "aaa bbb\rccc ddd\r\reee fff\rggg hhh\n",
+    expect => "aaa bbb\rccc ddd\r\reee fff\rggg hhh\n";
+
 ##
 ## crmode with folding (output uses \r as separator)
 ##

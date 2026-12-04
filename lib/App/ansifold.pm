@@ -364,7 +364,7 @@ sub fill_paragraph {
 }
 
 sub fill_cr {
-    $_ = ansi_unfold($_, newline => qr{\r+});
+    $_ = ansi_unfold($_, newline => qr{\r});
 }
 
 sub terminal_width {
