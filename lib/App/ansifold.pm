@@ -211,9 +211,8 @@ sub options {
 
     if (defined (my $char = $app->splitwide)) {
 	$app->splitwide = 1;
-	if ($char =~ s/\A(\X)(\X)?//) {
-	    $app->lefthalf = $1;
-	    $app->righthalf = $2 // $1;
+	if (my @half = halves($char)) {
+	    ($app->lefthalf, $app->righthalf) = @half;
 	}
     }
 
@@ -378,6 +377,23 @@ sub terminal_width {
 	@size = GetTerminalSize $tty, $tty;
     }
     $size[0] or $default;
+}
+
+##
+## Characters for the left and right half of a split wide character:
+## one or two characters, or unicode names separated by a comma.
+## Return nothing for an empty value.
+##
+sub halves {
+    my $value = shift;
+    return if $value eq '';
+    my @half = $value =~ /\A\X{1,2}\z/ ? $value =~ /\X/g : split /,/, $value, 2;
+    use charnames ':loose';
+    for (@half) {
+	/\A\X\z/ and next;
+	$_ = charnames::string_vianame($_) || die "$_: invalid name\n";
+    }
+    ($half[0], $half[1] // $half[0]);
 }
 
 sub colrm_to_width {

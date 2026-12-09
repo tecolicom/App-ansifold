@@ -368,6 +368,12 @@ If a parameter is given, the first character is used as the left half.
 The next character, if any, is used as the right half, otherwise the
 first character is used.
 
+A parameter longer than two characters is evaluated as unicode names,
+as in B<--tabhead>.  Two names are separated by a comma.
+
+    --splitwide=NBSP
+    --splitwide='LEFT HALF BLACK CIRCLE,RIGHT HALF BLACK CIRCLE'
+
 =head2 B<--trim>, B<--no-trim>
 
 Remove spaces at the end of folded lines.  Without this, a space after
