@@ -2,8 +2,6 @@ Revision history for `ansifold' command.
 
 {{$NEXT}}
 
-    - --splitwide takes unicode names, as --splitwide=NBSP
-
 1.42 2026-12-04T07:26:17Z
 
     - --refill divides paragraphs at a line of white space, and at an
