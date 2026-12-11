@@ -44,7 +44,7 @@ ansifold/ansicolrm/ansicut - fold/colrm/cut command handling ANSI terminal seque
 
 # VERSION
 
-Version 1.42
+Version 1.43
 
 # DESCRIPTION
 
@@ -341,6 +341,12 @@ CIRCLE}` (`◗`) by default.
 If a parameter is given, the first character is used as the left half.
 The next character, if any, is used as the right half, otherwise the
 first character is used.
+
+A parameter longer than two characters is evaluated as unicode names,
+as in **--tabhead**.  Two names are separated by a comma.
+
+    --splitwide=NBSP
+    --splitwide='LEFT HALF BLACK CIRCLE,RIGHT HALF BLACK CIRCLE'
 
 ## **--trim**, **--no-trim**
 

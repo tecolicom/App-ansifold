@@ -20,7 +20,7 @@ ansicolrm - colrm command handling ANSI terminal sequences
 
 =head1 VERSION
 
-Version 1.42
+Version 1.43
 
 =head1 DESCRIPTION
 
